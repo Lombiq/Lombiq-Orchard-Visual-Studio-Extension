@@ -19,5 +19,10 @@
                 'Microsoft.VisualStudio.*',
             ],
         },
+        {
+            matchPackageNames: ['Microsoft.VisualStudio.*'],
+            matchUpdateTypes: ['major'],
+            enabled: false,
+        },
     ],
 }
