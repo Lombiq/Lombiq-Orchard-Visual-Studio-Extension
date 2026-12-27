@@ -14,13 +14,13 @@ namespace Lombiq.Vsix.Orchard.Services.DependencyInjector
 
             return new DependencyInjectionData
             {
-                FieldName = useShortName ?
-                    GetShortNameWithUnderscore(segments.CleanedGenericParameterName) + GetShortName(segments.CleanedGenericTypeName) :
-                    GetStringWithUnderscore(GetCamelCased(segments.CleanedGenericParameterName)) + segments.CleanedGenericTypeName,
+                FieldName = useShortName
+                    ? GetShortNameWithUnderscore(segments.CleanedGenericParameterName) + GetShortName(segments.CleanedGenericTypeName)
+                    : GetStringWithUnderscore(GetCamelCased(segments.CleanedGenericParameterName)) + segments.CleanedGenericTypeName,
                 FieldType = dependency,
-                ConstructorParameterName = useShortName ?
-                    GetShortName(segments.CleanedGenericParameterName) + GetShortName(segments.CleanedGenericTypeName) :
-                    GetCamelCased(segments.CleanedGenericParameterName) + segments.CleanedGenericTypeName,
+                ConstructorParameterName = useShortName
+                    ? GetShortName(segments.CleanedGenericParameterName) + GetShortName(segments.CleanedGenericTypeName)
+                    : GetCamelCased(segments.CleanedGenericParameterName) + segments.CleanedGenericTypeName,
                 ConstructorParameterType = dependency,
             };
         }

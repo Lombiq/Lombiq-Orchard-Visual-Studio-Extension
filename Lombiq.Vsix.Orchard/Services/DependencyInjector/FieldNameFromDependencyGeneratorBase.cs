@@ -31,24 +31,24 @@ namespace Lombiq.Vsix.Orchard.Services.DependencyInjector
         {
             var upperCasedLetters = GetUpperCasedLetters(value);
 
-            return upperCasedLetters.Count != 0 ?
-                GetLowerInvariantString(new string(upperCasedLetters.ToArray())) :
-                value[0].ToString();
+            return upperCasedLetters.Count != 0
+                ? GetLowerInvariantString(new string(upperCasedLetters.ToArray()))
+                : value[0].ToString();
         }
 
         protected virtual string GetShortNameWithUnderscore(string value)
         {
             var upperCasedLetters = GetUpperCasedLetters(value);
 
-            return upperCasedLetters.Count != 0 ?
-                GetLowerInvariantStringWithUnderscore(new string(upperCasedLetters.ToArray())) :
-                GetStringWithUnderscore(value[0].ToString());
+            return upperCasedLetters.Count != 0
+                ? GetLowerInvariantStringWithUnderscore(new string(upperCasedLetters.ToArray()))
+                : GetStringWithUnderscore(value[0].ToString());
         }
 
         protected virtual string RemoveFirstLetterIfInterface(string interfaceName) =>
-            interfaceName.Length > 1 && interfaceName.StartsWith("I", StringComparison.InvariantCulture) && char.IsUpper(interfaceName[1]) ?
-                interfaceName.Substring(1) :
-                string.Copy(interfaceName);
+            interfaceName.Length > 1 && interfaceName.StartsWith("I", StringComparison.InvariantCulture) && char.IsUpper(interfaceName[1])
+                ? interfaceName.Substring(1)
+                : string.Copy(interfaceName);
 
         [SuppressMessage(
             "Globalization",
