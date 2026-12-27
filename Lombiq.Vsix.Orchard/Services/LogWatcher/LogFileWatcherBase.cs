@@ -159,8 +159,9 @@ namespace Lombiq.Vsix.Orchard.Services.LogWatcher
             await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(_package.DisposalToken);
             var logFilePaths = (await _logWatcherSettingsAccessor.GetSettingsAsync().ConfigureAwait(true)).GetLogFileFolderPaths();
             var dte = await _package.GetDteAsync().ConfigureAwait(true);
-            var solutionPath = dte.SolutionIsOpen() && !string.IsNullOrEmpty(dte.Solution.FileName) ?
-                Path.GetDirectoryName(dte.Solution.FileName) : string.Empty;
+            var solutionPath = dte.SolutionIsOpen() && !string.IsNullOrEmpty(dte.Solution.FileName)
+                ? Path.GetDirectoryName(dte.Solution.FileName)
+                : string.Empty;
 
             var logFileName = await GetLogFileNameAsync().ConfigureAwait(true);
 

@@ -26,14 +26,14 @@ namespace Lombiq.Vsix.Orchard.Services.DependencyInjector
 
             return new DependencyInjectionData
             {
-                FieldName = useShortName ?
-                    GetShortNameWithUnderscore(segments.CleanedGenericTypeName) :
-                    GetStringWithUnderscore(GetCamelCased(segments.CleanedGenericTypeName)),
+                FieldName = useShortName
+                    ? GetShortNameWithUnderscore(segments.CleanedGenericTypeName)
+                    : GetStringWithUnderscore(GetCamelCased(segments.CleanedGenericTypeName)),
                 // ILogger can be used as a non-generic type in the field.
                 FieldType = segments.GenericTypeName == "ILogger" ? "ILogger" : dependency,
-                ConstructorParameterName = useShortName ?
-                    GetShortName(GetCamelCased(segments.CleanedGenericTypeName)) :
-                    GetCamelCased(segments.CleanedGenericTypeName),
+                ConstructorParameterName = useShortName
+                    ? GetShortName(GetCamelCased(segments.CleanedGenericTypeName))
+                    : GetCamelCased(segments.CleanedGenericTypeName),
                 ConstructorParameterType = dependency,
             };
         }

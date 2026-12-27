@@ -23,9 +23,9 @@ namespace Lombiq.Vsix.Orchard.Services.DependencyInjector
             {
                 FieldName = dependency.StartsWith("IHtmlLocalizer", StringComparison.InvariantCulture) ? "H" : "T",
                 FieldType = segments.GenericTypeName,
-                ConstructorParameterName = useShortName ?
-                    GetCamelCased(GetShortName(segments.CleanedGenericTypeName)) :
-                    GetCamelCased(segments.CleanedGenericTypeName),
+                ConstructorParameterName = useShortName
+                    ? GetCamelCased(GetShortName(segments.CleanedGenericTypeName))
+                    : GetCamelCased(segments.CleanedGenericTypeName),
                 ConstructorParameterType = dependency,
             };
         }

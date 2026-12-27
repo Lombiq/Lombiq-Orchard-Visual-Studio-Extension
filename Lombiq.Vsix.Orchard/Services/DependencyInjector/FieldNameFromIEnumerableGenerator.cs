@@ -21,9 +21,9 @@ namespace Lombiq.Vsix.Orchard.Services.DependencyInjector
             // generic parameter right after the underscore using its plural form.
             var segments = GetGenericTypeSegments(dependency);
 
-            var fieldNameWithoutUnderscore = useShortName ?
-                GetShortName(segments.CleanedGenericParameterName) :
-                GetCamelCased(segments.CleanedGenericParameterName);
+            var fieldNameWithoutUnderscore = useShortName
+                ? GetShortName(segments.CleanedGenericParameterName)
+                : GetCamelCased(segments.CleanedGenericParameterName);
 
             var pluralizedFieldNameWithoutUnderscore = PluralizationService
                 .CreateService(CultureInfo.GetCultureInfo("en-GB"))

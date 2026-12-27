@@ -77,8 +77,9 @@ namespace Lombiq.Vsix.Orchard.Forms
                 generateShortFieldNameCheckBox.Checked = suggestion.ShouldUseShortFieldNameByDefault;
             }
 
-            var injectedDependency = DependencyName.Length == 0 ?
-                null : GenerateDependencyInjectionData(DependencyName, generateShortFieldNameCheckBox.Checked);
+            var injectedDependency = DependencyName.Length == 0
+                ? null
+                : GenerateDependencyInjectionData(DependencyName, generateShortFieldNameCheckBox.Checked);
 
             fieldNameTextBox.Text = injectedDependency?.FieldName ?? string.Empty;
             fieldTypeTextBox.Text = injectedDependency?.FieldType ?? string.Empty;
